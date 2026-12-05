@@ -39,7 +39,16 @@ jobs:
           CURRENT_VERSION=$(grep -oP '<version>\K[^<]+' pom.xml | head -1)
           echo "pom_version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
 
-          PREV_VERSION=$(git show origin/main:pom.xml | grep -oP '<version>\K[^<]+' | head -1)
+          # Compare with the commit BEFORE the push. `origin/main` is the pushed
+          # commit itself on a push to main, so comparing with it never saw a
+          # change and no release was ever cut. A new branch reports an all-zero
+          # `before`, and a pom missing there counts as a change.
+          BEFORE="${{ github.event.before }}"
+          PREV_VERSION=""
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            PREV_VERSION=$(git show "$BEFORE:pom.xml" 2>/dev/null | grep -oP '<version>\K[^<]+' | head -1 || true)
+          fi
+          echo "current=$CURRENT_VERSION previous=${PREV_VERSION:-<none>}"
 
           if [ "$CURRENT_VERSION" != "$PREV_VERSION" ]; then
             echo "version_changed=true" >> $GITHUB_OUTPUT

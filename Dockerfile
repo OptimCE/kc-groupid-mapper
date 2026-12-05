@@ -9,7 +9,7 @@ COPY src ./src
 RUN mvn -B -q -DskipTests package
 
 # Importation du module dans keycloak
-FROM quay.io/keycloak/keycloak:26.5.1
+FROM quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
 WORKDIR /opt/keycloak
 COPY --from=builder /app/target/kc-groupid-mapper-*.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build

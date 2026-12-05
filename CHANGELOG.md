@@ -8,6 +8,33 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-29
+
+### Changed
+
+- Built against the Keycloak **26.8.2** SPI (was 26.5.1). Every API the mapper
+  uses is unchanged, so the claim is identical; checked on a migrated realm.
+- Compiled with `maven.compiler.release` 17 (Keycloak's own target); the 26.8.2
+  server image runs JDK 21.
+- The standalone `Dockerfile` builds on `quay.io/keycloak/keycloak:26.8.2`,
+  pinned by digest.
+
+### Added
+
+- Unit tests (JUnit 5 + Mockito) for the claim: loose and strict modes, a
+  community root without a role, several communities with de-duplicated roles,
+  a non-root `orgsRootPath`, and an empty membership.
+
+### Fixed
+
+- CI never cut a release: the version check compared `pom.xml` with
+  `origin/main`, which on a push to `main` is the pushed commit itself. It now
+  compares with the commit before the push.
+
+### Removed
+
+- The unused private method `findOrgRootGroup` (no behaviour change).
+
 ## [1.0.0] - 2026-02-17
 
 ### Added
