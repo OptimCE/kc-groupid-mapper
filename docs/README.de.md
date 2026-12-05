@@ -8,7 +8,7 @@
 
 [![Website](https://img.shields.io/badge/Website-optimce.be-2e7d32.svg)](https://www.optimce.be/de/)
 [![Lizenz](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](../LICENSE)
-[![Keycloak](https://img.shields.io/badge/Keycloak-26.5.1-blue.svg)](https://www.keycloak.org/)
+[![Keycloak](https://img.shields.io/badge/Keycloak-26.8.2-blue.svg)](https://www.keycloak.org/)
 [![en](https://img.shields.io/badge/lang-en-lightgrey.svg)](../README.md)
 [![fr](https://img.shields.io/badge/lang-fr-lightgrey.svg)](README.fr.md)
 [![de](https://img.shields.io/badge/lang-de-43a047.svg)](README.de.md)
@@ -103,19 +103,19 @@ Erfordert **JDK 17** und **Maven**.
 mvn -B package
 ```
 
-Dies erzeugt das Provider-JAR unter `target/kc-groupid-mapper-1.0.0.jar`.
+Dies erzeugt das Provider-JAR unter `target/kc-groupid-mapper-1.0.1.jar`.
 Vorgefertigte JARs sind außerdem an jedes
 [GitHub-Release](https://github.com/OptimCE/kc-groupid-mapper/releases)
 angehängt.
 
 ## Verwendung in Keycloak
 
-Der Provider ist auf **Keycloak 26.5.1** ausgerichtet.
+Der Provider ist auf **Keycloak 26.8.2** ausgerichtet.
 
 1. Kopieren Sie das JAR in das Providers-Verzeichnis von Keycloak:
 
    ```bash
-   cp target/kc-groupid-mapper-1.0.0.jar /opt/keycloak/providers/
+   cp target/kc-groupid-mapper-1.0.1.jar /opt/keycloak/providers/
    ```
 
 2. Bauen Sie Keycloak neu, damit es den neuen Provider erkennt:
@@ -140,7 +140,7 @@ RUN mvn -B -q -e -DskipTests dependency:go-offline
 COPY src ./src
 RUN mvn -B -q -DskipTests package
 
-FROM quay.io/keycloak/keycloak:26.5.1
+FROM quay.io/keycloak/keycloak:26.8.2
 WORKDIR /opt/keycloak
 COPY --from=builder /app/target/kc-groupid-mapper-*.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build

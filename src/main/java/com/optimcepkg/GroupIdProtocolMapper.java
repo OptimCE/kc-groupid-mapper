@@ -129,34 +129,6 @@ public class GroupIdProtocolMapper extends AbstractOIDCProtocolMapper
         }
         return "/" + String.join("/", parts);
     }
-    private static GroupModel findOrgRootGroup(GroupModel group, String orgsRootPath) {
-        String root = normalizePath(orgsRootPath);
-
-        // Special case: "/" means "top-level groups are organizations"
-        if ("/".equals(root)) {
-            GroupModel current = group;
-            GroupModel parent = current.getParent();
-            while (parent != null) {
-                current = parent;
-                parent = current.getParent();
-            }
-            return current; // top-level group
-        }
-
-        // Normal case: org roots are direct children of orgsRootPath
-        GroupModel current = group;
-        while (current != null) {
-            GroupModel parent = current.getParent();
-            if (parent == null) return null;
-
-            String parentPath = normalizePath(computeGroupPath(parent));
-            if (root.equals(parentPath)) return current;
-
-            current = parent;
-        }
-        return null;
-    }
-
     private static String extractRole(String groupPath, String orgRootPath, String rolesMode) {
         String gp = normalizePath(groupPath);
         String op = normalizePath(orgRootPath);
